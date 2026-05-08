@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SmartRec AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="landing">
+    <!-- grid -->
+    <div class="grid-overlay"></div>
+    <!-- logo -->
+    <div class="top">
+        <img src="{{ url_for('static', filename='logo.png') }}" class="logo-img">
+    </div>
+    <!-- HERO -->
+    <section class="hero-wrap">
+        <!-- LEFT -->
+        <div class="content">
+            <div class="badge">AI Powered</div>
+            <h1>
+                Smart Product<br>
+                Recommendation
+            </h1>
+            <p>AI-powered product recommendations with intelligent chat assistant.</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="window.location.href='/chat'">
+    Get Started
+</button>
+                <a href="#learn-more" class="secondary-btn">Learn More</a>
+            </div>
+        </div>
+        <!-- RIGHT CARD (FIXED POSITION) -->
+        <div class="preview-panel">
+            <div class="product-card">
+                <h3>Recommended for You</h3>
+
+                <div class="product-image-box">
+                    <img src="{{ url_for('static', filename='headphones.png') }}" class="product-image">
+                </div>
+                <div class="stars">★★★★★</div>
+                <h4>Top Rated Headphones</h4>
+                <button class="view-btn" onclick="openModal()">View Details</button>
+            </div>
+        </div>
+    </section>
+    <!-- WHY SECTION -->
+    <section id="learn-more" class="learn-more-section">
+        <div class="learn-more-box">
+            <h2>Why SmartRec AI?</h2>
+            <p>
+                Discover products using AI-powered recommendations based on your needs,
+                preferences, and prompt-based conversation.
+            </p>
+        </div>
+    </section>
+    <!-- HOW IT WORKS -->
+    <section class="how-section">
+        <h2>How It Works</h2>
+        <div class="steps">
+            <div class="step">
+                <h3>1. Enter Preferences</h3>
+                <p>Tell the system what product you need.</p>
+            </div>
+            <div class="step">
+                <h3>2. AI Analysis</h3>
+                <p>Our AI processes your input using smart algorithms.</p>
+            </div>
+            <div class="step">
+                <h3>3. Get Recommendations</h3>
+                <p>Receive the best product suggestions instantly.</p>
+            </div>
+        </div>
+    </section>
+    <!-- MODAL -->
+    <div id="productModal" class="modal">
+        <div class="modal-box">
+            <span class="close-icon" onclick="closeModal()">×</span>
+            <!-- LEFT -->
+            <div class="modal-left">
+                <img src="{{ url_for('static', filename='headphones.png') }}" class="modal-img">
+                <p class="sub-text">
+                    Popular choice in <b>Budget Headphones</b>
+                </p>
+            </div>
+            <!-- RIGHT -->
+            <div class="modal-right">
+                <span class="tag">Your AI Recommendation</span>
+                <h2>Recommended Product Details</h2>
+                <div class="stars">
+                    ⭐ ⭐ ⭐ ⭐ ⭐
+                    <span class="brand">Presentiee</span>
+                </div>
+                <h3 class="highlight">Suits Your Preferences</h3>
+                <ul class="features">
+                    <li>Affordable quality within your price range</li>
+                    <li>Balanced sound for music & calls</li>
+                    <li>Highly rated by users</li>
+                    <li>Perfect match for your needs and preferences</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <!-- JS -->
+    <script>
+        function openModal() {
+            document.getElementById("productModal").style.display = "flex";
+        }
+        function closeModal() {
+            document.getElementById("productModal").style.display = "none";
+        }
+        function openChat() {
+            window.location.href = "/chat";
+        }
+    </script>
+</body>
+</html>
+
